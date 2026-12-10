@@ -666,8 +666,8 @@ class DracoApp(Adw.Application):
                             license_type=Gtk.License.GPL_3_0, developer_name="Md. Hafijur Rahman",
                             developers=["Md. Hafijur Rahman"], designers=["Md. Hafijur Rahman"],
                             copyright="© 2026 Md. Hafijur Rahman",
-                            issue_url="https://github.com/Hafij-BGE/draco-dm/issues")
-        d.add_link("GitHub", "https://github.com/Hafij-BGE/draco-dm")
+                            issue_url="https://github.com/Hafij-BGE/Draco-Download-Manager/issues")
+        d.add_link("GitHub", "https://github.com/Hafij-BGE/Draco-Download-Manager")
         d.add_credit_section("Created by", ["Md. Hafijur Rahman"])
         d.add_acknowledgement_section("Built with", [
             "yt-dlp https://github.com/yt-dlp/yt-dlp", "FFmpeg https://ffmpeg.org",

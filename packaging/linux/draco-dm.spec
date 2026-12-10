@@ -6,7 +6,7 @@ Version:        %{draco_version}
 Release:        1%{?dist}
 Summary:        Fast multi-connection download manager
 License:        GPL-3.0-or-later
-URL:            https://github.com/Hafij-BGE/draco-dm
+URL:            https://github.com/Hafij-BGE/Draco-Download-Manager
 BuildArch:      noarch
 
 Requires:       python3 >= 3.10

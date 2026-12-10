@@ -7,13 +7,13 @@
 **Fast, free download manager for Linux and Windows 11.**<br>
 Multi-connection downloads, browser capture and streaming media. No accounts, no trials, no subscriptions.
 
-[![Latest release](https://img.shields.io/github/v/release/Hafij-BGE/draco-dm?label=release&color=7c4dff)](https://github.com/Hafij-BGE/draco-dm/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Hafij-BGE/draco-dm/total?color=2ea44f)](https://github.com/Hafij-BGE/draco-dm/releases)
-[![Build](https://img.shields.io/github/actions/workflow/status/Hafij-BGE/draco-dm/build.yml?label=build)](https://github.com/Hafij-BGE/draco-dm/actions/workflows/build.yml)
+[![Latest release](https://img.shields.io/github/v/release/Hafij-BGE/Draco-Download-Manager?label=release&color=7c4dff)](https://github.com/Hafij-BGE/Draco-Download-Manager/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Hafij-BGE/Draco-Download-Manager/total?color=2ea44f)](https://github.com/Hafij-BGE/Draco-Download-Manager/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/Hafij-BGE/Draco-Download-Manager/build.yml?label=build)](https://github.com/Hafij-BGE/Draco-Download-Manager/actions/workflows/build.yml)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 ![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%2011-555)
 
-[**Download**](https://github.com/Hafij-BGE/draco-dm/releases/latest) ·
+[**Download**](https://github.com/Hafij-BGE/Draco-Download-Manager/releases/latest) ·
 [Features](#features) ·
 [Browser extension](#browser-extension) ·
 [Media downloads](#media-downloads-and-subtitles) ·
@@ -37,7 +37,7 @@ Multi-connection downloads, browser capture and streaming media. No accounts, no
 
 ## Install
 
-Get the file for your system from the [**latest release**](https://github.com/Hafij-BGE/draco-dm/releases/latest):
+Get the file for your system from the [**latest release**](https://github.com/Hafij-BGE/Draco-Download-Manager/releases/latest):
 
 | System | File | Install |
 |---|---|---|
