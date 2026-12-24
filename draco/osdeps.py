@@ -138,7 +138,7 @@ def play_complete_sound():
             pass
         return
     if shutil.which("canberra-gtk-play"):
-        subprocess.Popen(["canberra-gtk-play", "-i", "complete", "-d", "Draco Download Manager"],
+        subprocess.Popen(["canberra-gtk-play", "-i", "complete", "-d", "Reefora Fetch"],
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     elif shutil.which("paplay") and Path("/usr/share/sounds/freedesktop/stereo/complete.oga").exists():
         subprocess.Popen(["paplay", "/usr/share/sounds/freedesktop/stereo/complete.oga"],
@@ -188,7 +188,7 @@ def set_autostart(on, launch_cmd):
     if on:
         _AUTOSTART_FILE.parent.mkdir(parents=True, exist_ok=True)
         _AUTOSTART_FILE.write_text(
-            "[Desktop Entry]\nType=Application\nName=Draco Download Manager\n"
+            "[Desktop Entry]\nType=Application\nName=Reefora Fetch\n"
             f"Exec={launch_cmd} --background\nIcon=io.github.draco.DracoDM\n"
             "X-GNOME-Autostart-enabled=true\nNoDisplay=true\nTerminal=false\n")
     elif _AUTOSTART_FILE.exists():

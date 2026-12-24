@@ -487,7 +487,7 @@ class ProgressView(Gtk.Box):
                                         self.app.settings.save()))
         box.append(c)
         for key, text in (("open", "Open the file when done"), ("folder", "Open the folder when done"),
-                          ("exit", "Exit Draco when done"), ("shutdown", "Turn off the computer when done")):
+                          ("exit", "Exit Reefora Fetch when done"), ("shutdown", "Turn off the computer when done")):
             b = Gtk.CheckButton(label=text, active=bool(od.get(key)))
             b.connect("toggled", lambda btn, k=key: od.__setitem__(k, btn.get_active()))
             box.append(b)

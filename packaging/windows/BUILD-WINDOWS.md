@@ -1,4 +1,4 @@
-# Building Draco for Windows 11
+# Building Reefora Fetch for Windows 11
 
 The code runs on Windows, but the `.exe` has to be built on a Windows 11 PC, because GTK 4 must be bundled from Windows itself. It takes about 15 minutes the first time.
 
@@ -31,7 +31,7 @@ The script:
 - Copies the browser extension to `Documents\Draco Browser Extension`. Load the `chrome` folder from there under `edge://extensions` / `chrome://extensions` → Developer mode → **Load unpacked**.
 - The uninstaller removes the registry keys again.
 
-## Where Draco keeps things on Windows
+## Where Reefora Fetch keeps things on Windows
 
 | What | Where |
 |---|---|

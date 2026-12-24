@@ -12,7 +12,7 @@ from . import util  # noqa: E402
 from .dialogs import Dialog  # noqa: E402
 
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-AFTER = [("none", "Do nothing"), ("exit", "Exit Draco"), ("suspend", "Suspend computer"),
+AFTER = [("none", "Do nothing"), ("exit", "Exit Reefora Fetch"), ("suspend", "Suspend computer"),
          ("hibernate", "Hibernate computer"), ("shutdown", "Shut down computer")]
 TIME_RE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 

@@ -60,7 +60,7 @@ def _dark(**kw):
 
 THEMES = {
     "system": {"name": "Follow desktop (Adwaita)"},
-    "classic": {"name": "Draco Classic", **_light()},
+    "classic": {"name": "Reefora Classic", **_light()},
     # Retro desktop look: grey 3D toolbar, white grid, blue selection, compact font.
     "retro": {"name": "Retro Gray", **_light(
         font="'DejaVu Sans', 'Noto Sans', sans-serif", list_font="9pt",
@@ -265,7 +265,7 @@ THEME_ICONS = {"system": "mono", "classic": "color", "retro": "color", "soft-lig
 }
 THEME_ICONS.update({k: "modern" for k in BRIGHT})
 def current_theme(key):
-    """A saved theme name, or Draco Classic if it no longer exists (themes were renamed in 1.4.4)."""
+    """A saved theme name, or Reefora Classic if it no longer exists (themes were renamed in 1.4.4)."""
     key = {"sky-light": "cosmic-sky", "rose-sunset": "sunset-nebula", "green-meadow": "starlight-forest",
            "cosmic-minimal": "galaxy-explorer", "nebula-glow": "galaxy-explorer",
            "galaxy-dark": "galaxy-explorer"}.get(key, key)
@@ -779,6 +779,22 @@ def pastel_css(vals):
     return "\n".join(out)
 
 
+# The What's new window. It uses the named colours that every theme defines, so it follows the theme.
+WHATS_NEW_CSS = """
+.wn-card { background-color: @card_bg_color; color: @card_fg_color; border-radius: 14px; padding: 12px 14px;
+  border: 1px solid alpha(@window_fg_color, 0.14); }
+.wn-version { font-size: 12pt; font-weight: bold; }
+.wn-installed { font-size: 9pt; color: @accent_color; font-weight: bold; }
+.wn-label { font-size: 9pt; font-weight: bold; border-radius: 99px; padding: 1px 8px; }
+.wn-new { background-color: alpha(@accent_bg_color, 0.22); }
+.wn-improved { background-color: alpha(#7c5cff, 0.24); }
+.wn-fixed { background-color: alpha(#1fa866, 0.24); }
+.wn-removed { background-color: alpha(#8a8f98, 0.28); }
+.wn-tag { background-color: #d9242f; color: #ffffff; font-size: 8pt; font-weight: bold; border-radius: 5px;
+  padding: 1px 6px; }
+"""
+
+
 def css_for(key):
     if key in BRIGHT:          # + the Classic progress window (Options → General → Progress window style)
         return bright_style.css_for(key) + progress_css()
@@ -815,7 +831,8 @@ def apply_theme(key):
     if _provider is None:
         _provider = Gtk.CssProvider()
         Gtk.StyleContext.add_provider_for_display(display, _provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
-    _provider.load_from_string(css_for(key if key in THEMES or key in MODERN or key in BRIGHT else "classic"))
+    _provider.load_from_string(css_for(key if key in THEMES or key in MODERN or key in BRIGHT else "classic")
+                               + WHATS_NEW_CSS)
 
 
 def app_icon():

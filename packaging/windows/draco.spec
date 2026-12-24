@@ -12,6 +12,7 @@ GI_CONFIG = {"gi": {"module-versions": {"Gtk": "4.0", "Gdk": "4.0", "Adw": "1"},
                     "icons": ["Adwaita", "hicolor"], "themes": ["Adwaita"], "languages": ["en_US"]}}
 
 datas = [
+    (str(ROOT / "draco" / "changelog.json"), "draco"),       # the What's new list
     (str(ROOT / "draco" / "icons"), "draco/icons"),          # toolbar/category icons + app icon
     (str(ROOT / "draco" / "art"), "draco/art"),              # dashboard theme backgrounds + illustrations
     (str(ROOT / "extension"), "extension"),                   # browser extension, copied out on first run

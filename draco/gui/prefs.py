@@ -45,9 +45,9 @@ class PrefsDialog(Adw.PreferencesDialog):
         self._switch(g, "background_on_close", "Keep running in the background when the window is closed")
         self.rows["background_on_close"].set_subtitle(
             "No taskbar entry; browser downloads are still caught. Quit from the top-bar icon or with Ctrl+Q")
-        self._switch(g, "tray_icon", "Show the Draco icon in the top bar")
-        self.rows["tray_icon"].set_subtitle("Click it to open Draco; its menu has Quit Draco")
-        self.autostart = Adw.SwitchRow(title="Start Draco hidden at login",
+        self._switch(g, "tray_icon", "Show the Reefora Fetch icon in the top bar")
+        self.rows["tray_icon"].set_subtitle("Click it to open Reefora Fetch; its menu has Quit Reefora Fetch")
+        self.autostart = Adw.SwitchRow(title="Start Reefora Fetch hidden at login",
                                        subtitle="Needed for snap/flatpak browsers and scheduled queues",
                                        active=native.autostart_enabled())
         g.add(self.autostart)
@@ -94,7 +94,7 @@ class PrefsDialog(Adw.PreferencesDialog):
         from ..torrent import ARIA2, INSTALL_HINT
         g = Adw.PreferencesGroup(title="Torrents",
                                  description=("Magnet links and .torrent files are downloaded with aria2."
-                                              if ARIA2 else INSTALL_HINT + ", then restart Draco."))
+                                              if ARIA2 else INSTALL_HINT + ", then restart Reefora Fetch."))
         self._switch(g, "torrent_seed", "Keep sharing finished torrents (seeding)")
         self.rows["torrent_seed"].set_subtitle("Others downloaded parts from you too; give some back")
         r = _spin("Stop sharing at ratio (0 = no limit)", 0, 100, 0.1, float(s["torrent_seed_ratio"] or 0),

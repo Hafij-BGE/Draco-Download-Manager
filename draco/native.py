@@ -66,7 +66,7 @@ def install(launch_cmd, source_host=None):
     if osdeps.IS_WIN:
         import winreg
         program = _windows_host_program(launch, source_host)
-        base = {"name": HOST_NAME, "description": "Draco Download Manager", "path": str(program), "type": "stdio"}
+        base = {"name": HOST_NAME, "description": "Reefora Fetch", "path": str(program), "type": "stdio"}
         chrome_manifest = DATA_DIR / f"{HOST_NAME}.chrome.json"
         firefox_manifest = DATA_DIR / f"{HOST_NAME}.firefox.json"
         chrome_manifest.write_text(json.dumps(dict(base, allowed_origins=[f"chrome-extension://{CHROME_EXTENSION_ID}/"]), indent=2))
@@ -80,7 +80,7 @@ def install(launch_cmd, source_host=None):
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(source_host.read_text().replace("@LAUNCH@", json.dumps(launch)))
     dest.chmod(0o755)
-    base = {"name": HOST_NAME, "description": "Draco Download Manager", "path": str(dest), "type": "stdio"}
+    base = {"name": HOST_NAME, "description": "Reefora Fetch", "path": str(dest), "type": "stdio"}
     for d in CHROMIUM_DIRS:
         root = HOME / d
         if root.is_dir():
@@ -158,8 +158,8 @@ def integration_status():
                  "“chrome” folder.")
     lines.append("• Firefox: about:debugging → This Firefox → “Load Temporary Add-on” → firefox/manifest.json")
     lines.append("")
-    lines.append("Snap or Flatpak browsers: click the Draco button in the browser toolbar, then "
-                 "“Connect to Draco”, and press Allow here.")
+    lines.append("Snap or Flatpak browsers: click the Reefora Fetch button in the browser toolbar, then "
+                 "“Connect to Reefora Fetch”, and press Allow here.")
     return "\n".join(lines)
 
 
@@ -186,7 +186,7 @@ def install_extension_files(src_dir):
             shutil.rmtree(visible)
         shutil.copytree(out, visible)
         (visible / "README.txt").write_text(
-            "Draco browser extension.\n\n"
+            "Reefora Fetch browser extension.\n\n"
             "Brave / Chrome / Opera / Edge: open the extensions page, turn on Developer mode,\n"
             "click 'Load unpacked' and choose the 'chrome' folder here.\n"
             "Firefox: about:debugging -> This Firefox -> Load Temporary Add-on -> firefox/manifest.json\n")

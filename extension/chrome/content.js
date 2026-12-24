@@ -152,7 +152,7 @@
   function sent(r) {
     if (!btnLabel) return;
     const old = btnLabel.textContent;
-    btnLabel.textContent = r && r.ok ? "✓ Sent to Draco" : "✕ Draco not reachable";
+    btnLabel.textContent = r && r.ok ? "✓ Sent to Reefora Fetch" : "✕ Reefora Fetch not reachable";
     setTimeout(() => { btnLabel.textContent = old; }, 2500);
   }
 

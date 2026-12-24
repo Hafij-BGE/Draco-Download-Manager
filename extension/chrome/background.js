@@ -78,15 +78,15 @@ async function findBridge() {
 
 async function bridge(msg) {
   const port = await findBridge();
-  if (!port) return { ok: false, error: "Draco is not running. Start Draco and try again." };
+  if (!port) return { ok: false, error: "Reefora Fetch is not running. Start Reefora Fetch and try again." };
   const { token } = await chrome.storage.local.get({ token: "" });
-  if (!token) return { ok: false, error: "Not connected to Draco yet", needPair: true };
+  if (!token) return { ok: false, error: "Not connected to Reefora Fetch yet", needPair: true };
   try {
     const r = await fetch(`http://127.0.0.1:${port}/msg`, {
       method: "POST", headers: { "Content-Type": "application/json", "X-Draco-Token": token },
       body: JSON.stringify(msg),
     });
-    if (r.status === 401) return { ok: false, error: "Not connected to Draco yet", needPair: true };
+    if (r.status === 401) return { ok: false, error: "Not connected to Reefora Fetch yet", needPair: true };
     return await r.json();
   } catch (e) {
     bridgePort = null;
@@ -97,7 +97,7 @@ async function bridge(msg) {
 async function pairWithDraco() {
   bridgePort = null;
   const port = await findBridge();
-  if (!port) return { ok: false, error: "Start Draco first, then try again." };
+  if (!port) return { ok: false, error: "Start Reefora Fetch first, then try again." };
   try {
     const r = await fetch(`http://127.0.0.1:${port}/pair`, {
       method: "POST", headers: { "Content-Type": "application/json" }, body: "{}",
@@ -107,7 +107,7 @@ async function pairWithDraco() {
       await chrome.storage.local.set({ token: j.token });
       return { ok: true };
     }
-    return { ok: false, error: j.error || "Pairing was declined in Draco" };
+    return { ok: false, error: j.error || "Pairing was declined in Reefora Fetch" };
   } catch (e) {
     return { ok: false, error: String(e) };
   }
@@ -463,11 +463,11 @@ chrome.runtime.onInstalled.addListener(() => {
     if (!v.exts) chrome.storage.local.set({ exts: DEFAULT_EXTS.join(" "), capture: true, minKB: 0 });
   });
   chrome.contextMenus.removeAll(() => {
-    chrome.contextMenus.create({ id: "draco-link", title: "Download with Draco", contexts: ["link", "video", "audio", "image"] });
-    chrome.contextMenus.create({ id: "draco-quick", title: "Quick download with Draco (no dialog)", contexts: ["link", "video", "audio", "image"] });
-    chrome.contextMenus.create({ id: "draco-all", title: "Download all links with Draco", contexts: ["page", "selection"] });
+    chrome.contextMenus.create({ id: "draco-link", title: "Download with Reefora Fetch", contexts: ["link", "video", "audio", "image"] });
+    chrome.contextMenus.create({ id: "draco-quick", title: "Quick download with Reefora Fetch (no dialog)", contexts: ["link", "video", "audio", "image"] });
+    chrome.contextMenus.create({ id: "draco-all", title: "Download all links with Reefora Fetch", contexts: ["page", "selection"] });
     chrome.contextMenus.create({ id: "draco-video", title: "Download video from this page (yt-dlp)", contexts: ["page", "video"] });
-    chrome.contextMenus.create({ id: "draco-grab", title: "Grab this site with Draco", contexts: ["page"] });
+    chrome.contextMenus.create({ id: "draco-grab", title: "Grab this site with Reefora Fetch", contexts: ["page"] });
   });
 });
 

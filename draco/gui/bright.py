@@ -86,7 +86,7 @@ def _options_box(app, item):
                                     app.settings.save()))
     box.append(c)
     for key, text in (("open", "Open the file when done"), ("folder", "Open the folder when done"),
-                      ("exit", "Exit Draco when done"), ("shutdown", "Turn off the computer when done")):
+                      ("exit", "Exit Reefora Fetch when done"), ("shutdown", "Turn off the computer when done")):
         b = Gtk.CheckButton(label=text, active=bool(od.get(key)))
         b.connect("toggled", lambda btn, k=key: od.__setitem__(k, btn.get_active()))
         box.append(b)
@@ -365,7 +365,7 @@ class BrightLayout:
         logo.add_css_class("bw-logo")
         top.append(logo)
         words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, valign=Gtk.Align.CENTER, hexpand=True)
-        words.append(_lbl("Draco", css=["bw-brand-title"]))
+        words.append(_lbl("Reefora Fetch", css=["bw-brand-title"]))
         words.append(_lbl("Download Manager", css=["bw-brand-sub"]))
         words.append(_lbl("Explore Downloads · Beyond Limits", css=["bw-brand-tag"]))
         top.append(words)

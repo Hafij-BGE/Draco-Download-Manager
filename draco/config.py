@@ -103,6 +103,8 @@ DEFAULT_SETTINGS = {
     "notify": True,
     "theme": "classic",              # see draco/gui/style.py THEMES (View > Theme)
     "icon_style": "auto",            # auto (match theme) | color | flat | mono | accent
+    "last_seen_version": "",         # the version whose What's new was shown (see draco/whatsnew.py)
+    "last_seen_since": 0,            # when that version was first opened
     "show_categories": True,
     "show_toolbar": True,
     "sound": True,

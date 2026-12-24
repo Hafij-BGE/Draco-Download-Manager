@@ -1,5 +1,7 @@
 """Turn the galaxy photo into Draco's icon artwork.
 
+This belongs to the icon used until 1.9.2, without the coral. Running it overwrites the icon files of Reefora Fetch.
+
     python3 tools/make_galaxy_icon.py [--no-arrow]
     python3 tools/make_icons.py            # then build all icon sizes from it
 

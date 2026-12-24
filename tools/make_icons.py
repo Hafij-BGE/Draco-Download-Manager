@@ -1,5 +1,7 @@
 """Build Draco's app icon set from one source picture.
 
+This belongs to the icon used until 1.9.2, without the coral. Running it overwrites the icon files of Reefora Fetch.
+
     python3 tools/make_icons.py [source.png]     (default: data/draco-source.png)
 
 Removes the plain white background around the artwork (white inside the artwork is

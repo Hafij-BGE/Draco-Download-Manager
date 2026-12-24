@@ -24,7 +24,7 @@ SERVICES = ("urn:schemas-upnp-org:service:WANIPConnection:2",
             "urn:schemas-upnp-org:service:WANPPPConnection:1")
 LEASE = 3600                 # seconds; renewed well before it runs out
 RENEW = 20 * 60
-DESCRIPTION = "Draco torrent"
+DESCRIPTION = "Reefora Fetch torrent"
 
 _OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))   # the router is local: no proxy
 

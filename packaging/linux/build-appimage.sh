@@ -27,18 +27,18 @@ HERE=$(dirname "$(readlink -f "$0")")
 export PATH="$HERE/usr/bin:$PATH"                    # bundled yt-dlp, ffmpeg, aria2c
 export DRACO_LAUNCHER="${APPIMAGE:-$HERE/AppRun}"     # browser helper / autostart start this file
 if ! python3 -c 'import gi; gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1"); from gi.repository import Adw' 2>/dev/null; then
-    msg="Draco needs Python 3 with GTK 4 and libadwaita.
+    msg="Reefora Fetch needs Python 3 with GTK 4 and libadwaita.
 
 Ubuntu / Debian:  sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1
 Fedora:           sudo dnf install python3-gobject gtk4 libadwaita
 Arch / Manjaro:   sudo pacman -S python-gobject gtk4 libadwaita
 openSUSE:         sudo zypper install python3-gobject typelib-1_0-Gtk-4_0 typelib-1_0-Adw-1
 
-Or use the Flatpak version of Draco, which needs nothing extra."
+Or use the Flatpak version of Reefora Fetch, which needs nothing extra."
     echo "$msg" >&2
-    { command -v zenity >/dev/null && zenity --error --title="Draco Download Manager" --text="$msg"; } ||
+    { command -v zenity >/dev/null && zenity --error --title="Reefora Fetch" --text="$msg"; } ||
     { command -v kdialog >/dev/null && kdialog --error "$msg"; } ||
-    { command -v notify-send >/dev/null && notify-send "Draco Download Manager" "$msg"; } || true
+    { command -v notify-send >/dev/null && notify-send "Reefora Fetch" "$msg"; } || true
     exit 1
 fi
 exec python3 "$HERE/usr/lib/draco/draco_launch.py" "$@"

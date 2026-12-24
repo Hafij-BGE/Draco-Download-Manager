@@ -53,7 +53,7 @@ def _selftest():
             print(f"  FAIL  {name}")
             traceback.print_exc()
 
-    print(f"Draco {__version__} selftest (frozen={osdeps.FROZEN}, app_dir={osdeps.app_dir()})")
+    print(f"Reefora Fetch {__version__} selftest (frozen={osdeps.FROZEN}, app_dir={osdeps.app_dir()})")
     base = Path(__file__).resolve().parent.parent
     check("icons", lambda: f"{len(list((base / 'draco' / 'icons').glob('*.svg')))} svg")
     check("extension files", lambda: (base / "extension" / "chrome" / "manifest.json").stat().st_size and "present")
@@ -93,7 +93,7 @@ def _win_claim_instance():
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="draco", description="Draco Download Manager")
+    ap = argparse.ArgumentParser(prog="draco", description="Reefora Fetch")
     ap.add_argument("urls", nargs="*", help="addresses to download")
     ap.add_argument("--background", action="store_true", help="start hidden")
     ap.add_argument("--referer", default="")
@@ -146,7 +146,7 @@ def main(argv=None):
             ipc.send({"cmd": "show"})
         return 0
     if args.status:
-        print("Draco is not running")
+        print("Reefora Fetch is not running")
         return 1
 
     # Wayland/X11 match windows to the .desktop file (and its icon) by this name.

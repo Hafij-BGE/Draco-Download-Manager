@@ -19,13 +19,14 @@ from ..ipc import IpcServer  # noqa: E402
 from ..manager import Manager  # noqa: E402
 from ..media import is_hls  # noqa: E402
 from .. import torrent  # noqa: E402
-from .. import osdeps  # noqa: E402
+from .. import osdeps, whatsnew  # noqa: E402
 from . import style, util  # noqa: E402
 from .dialogs import (AddUrlDialog, BatchDialog, CompleteDialog, CountdownDialog, FileInfoDialog,  # noqa: E402
                       GrabberDialog, LinkPickerDialog, PropertiesDialog, RefreshAddressDialog)
 from .prefs import PrefsDialog  # noqa: E402
 from .progress import ProgressWindow  # noqa: E402
 from .scheduler import SchedulerDialog  # noqa: E402
+from .whatsnew import WhatsNewDialog  # noqa: E402
 from .window import MainWindow  # noqa: E402
 
 
@@ -43,7 +44,10 @@ class DracoApp(Adw.Application):
     # ---------------------------------------------------------- lifecycle
     def do_startup(self):
         Adw.Application.do_startup(self)
+        used_before = whatsnew.was_used_before()   # look before this start writes its own files
         self.settings = Settings()
+        self._whats_new_pending = whatsnew.is_pending(self.settings, used_before)
+        self.whats_new_window = None
         theme = self.settings.get("theme") or ("classic" if self.settings.get("classic_look", True) else "system")
         theme = style.current_theme(theme)
         if theme != self.settings.get("theme"):
@@ -60,6 +64,7 @@ class DracoApp(Adw.Application):
         self.bridge = Bridge(self.settings, self._dispatch, self._ask_pair, CHROME_EXTENSION_ID, __version__)
         self.bridge.start()
         for name, cb in (("quit", lambda *_: self._quit()), ("about", lambda *_: self._about()),
+                         ("whats-new", lambda *_: self.show_whats_new()),
                          ("show", lambda *_: self.show_main()),
                          ("browser-integration", lambda *_: self._browser_help())):
             a = Gio.SimpleAction.new(name, None)
@@ -82,16 +87,16 @@ class DracoApp(Adw.Application):
             self.show_main()
             browser = "Firefox" if origin.startswith("moz-extension://") else "Brave / Chrome / Opera / Edge"
             d = Adw.AlertDialog(
-                heading="Connect a browser to Draco?",
-                body=f"The Draco extension in {browser} wants to send downloads to Draco.\n\n"
-                     "Allow only if you just clicked “Connect to Draco” in the extension.")
+                heading="Connect a browser to Reefora Fetch?",
+                body=f"The Reefora Fetch extension in {browser} wants to send downloads to Reefora Fetch.\n\n"
+                     "Allow only if you just clicked “Connect to Reefora Fetch” in the extension.")
             d.add_response("deny", "Don't Allow")
             d.add_response("allow", "Allow")
             d.set_response_appearance("allow", Adw.ResponseAppearance.SUGGESTED)
             d.set_default_response("deny")
             d.set_close_response("deny")
             from .. import native
-            auto = Gtk.CheckButton(label="Start Draco automatically at login (so the browser can always reach it)",
+            auto = Gtk.CheckButton(label="Start Reefora Fetch automatically at login (so the browser can always reach it)",
                                    active=True)
             if native.autostart_enabled():
                 auto.set_visible(False)
@@ -141,6 +146,7 @@ class DracoApp(Adw.Application):
             GLib.idle_add(self._clear_old_notifications)
         if not self.start_hidden:
             self.window.present()
+            self._whats_new_after_update()
         self.start_hidden = False
         for msg in self.initial:
             self._dispatch_main(msg)
@@ -190,6 +196,23 @@ class DracoApp(Adw.Application):
             self.activate()
         self.window.set_visible(True)
         self.window.present()
+        self._whats_new_after_update()
+
+    def _whats_new_after_update(self):
+        """Opens What's new once, when the main window is first shown after an update.
+
+        A start in the background (tray) waits, so the NEW tags do not run out unseen.
+        """
+        if self._whats_new_pending:
+            self._whats_new_pending = False
+            whatsnew.mark_seen(self.settings)
+            GLib.idle_add(self.show_whats_new)
+
+    def show_whats_new(self):
+        if self.whats_new_window:
+            self.whats_new_window.present()
+        else:
+            self.whats_new_window = WhatsNewDialog(self)
 
     # ---------------------------------------------------------- IPC
     def _dispatch(self, msg):
@@ -259,7 +282,7 @@ class DracoApp(Adw.Application):
         try:
             info = probe(item, _Quick())
         except DownloadError as e:
-            return {"ok": False, "error": f"Draco cannot fetch this link ({e}); left to the browser"}
+            return {"ok": False, "error": f"Reefora Fetch cannot fetch this link ({e}); left to the browser"}
         if 0 <= info["size"] < 1024 and (info["content_type"] or "").startswith("text/html"):
             return {"ok": False, "error": "The link returns a web page, not the file; left to the browser"}
         msg["_probe"] = info
@@ -559,7 +582,7 @@ class DracoApp(Adw.Application):
             if od.get("shutdown"):
                 CountdownDialog(self, "Shutting down", lambda: subprocess.Popen(osdeps.power_command("shutdown")))
             elif od.get("exit"):
-                CountdownDialog(self, "Closing Draco", self._quit, seconds=10)
+                CountdownDialog(self, "Closing Reefora Fetch", self._quit, seconds=10)
             elif (self.settings["show_complete_dialog"] and it["id"] in self._progress_seen
                   and not od.get("open")):
                 CompleteDialog(self, it)
@@ -614,7 +637,7 @@ class DracoApp(Adw.Application):
             self.send_notification("queue-done", n)
         commands = {a: osdeps.power_command(a) for a in ("suspend", "hibernate", "shutdown")}
         labels = {"suspend": "Suspending", "hibernate": "Hibernating", "shutdown": "Shutting down",
-                  "exit": "Closing Draco"}
+                  "exit": "Closing Reefora Fetch"}
         if action in commands:
             CountdownDialog(self, labels[action], lambda: subprocess.Popen(commands[action]))
         elif action == "exit":
@@ -652,8 +675,8 @@ class DracoApp(Adw.Application):
         n = Gio.Notification.new(title)
         n.set_body(body)
         if quit_button:
-            n.add_button("Show Draco", "app.show")
-            n.add_button("Quit Draco", "app.quit")
+            n.add_button("Show Reefora Fetch", "app.show")
+            n.add_button("Quit Reefora Fetch", "app.quit")
         self.send_notification("background", n)
 
     def _about(self):

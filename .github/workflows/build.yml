@@ -177,5 +177,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="${GITHUB_REF_NAME}"
-          gh release create "$tag" --title "Draco Download Manager ${tag#v}" \
+          gh release create "$tag" --title "Reefora Fetch ${tag#v}" \
               --notes-file "docs/release-notes/$tag.md" --latest dist/*

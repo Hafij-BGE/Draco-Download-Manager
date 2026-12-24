@@ -14,13 +14,13 @@ function refreshStatus() {
     $("pairbox").hidden = !(r && r.needPair);
     if (r && r.ok) { s.textContent = `connected · v${r.version || "?"}`; s.className = "status ok"; }
     else if (r && r.needPair) { s.textContent = "not connected"; s.className = "status bad"; }
-    else { s.textContent = "Draco not reachable"; s.className = "status bad"; s.title = (r && r.error) || ""; }
+    else { s.textContent = "Reefora Fetch not reachable"; s.className = "status bad"; s.title = (r && r.error) || ""; }
   });
 }
 refreshStatus();
 $("pair").addEventListener("click", () => {
   $("pair").disabled = true;
-  $("pairmsg").textContent = "Switch to Draco and click Allow…";
+  $("pairmsg").textContent = "Switch to Reefora Fetch and click Allow…";
   chrome.runtime.sendMessage({ type: "draco-pair" }, (r) => {
     $("pair").disabled = false;
     $("pairmsg").textContent = r && r.ok ? "Connected." : `Not connected: ${(r && r.error) || "unknown error"}`;

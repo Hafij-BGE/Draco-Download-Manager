@@ -1,15 +1,15 @@
 # Third-party notices
 
-Draco Download Manager is © 2026 Md. Hafijur Rahman and licensed under the
+Reefora Fetch (formerly Draco Download Manager) is © 2026 Md. Hafijur Rahman and licensed under the
 GNU General Public License v3.0 (see `LICENSE`). It uses and, in some packages,
 bundles the following third-party software.
 
 ## ffmpeg (bundled in the Windows installer, AppImage and Flatpak)
 
 - Project: FFmpeg, <https://ffmpeg.org>. Licence: **GNU General Public License v3.0**
-  for the builds bundled with Draco (the full GPL-3.0 text is in `LICENSE` next to this
+  for the builds bundled with Reefora Fetch (the full GPL-3.0 text is in `LICENSE` next to this
   file; Windows installs also carry `ffmpeg-LICENSE.txt` from the ffmpeg build).
-- Draco runs ffmpeg as a separate program (`ffmpeg` / `ffmpeg.exe`); it is not linked into Draco.
+- Reefora Fetch runs ffmpeg as a separate program (`ffmpeg` / `ffmpeg.exe`); it is not linked into Reefora Fetch.
 - Where the bundled binaries come from, and where their **source code** is:
   - Linux (AppImage, Flatpak): static builds by John Van Sickle, <https://johnvansickle.com/ffmpeg/>
     (source tarballs are linked from that page), with the BtbN builds as a fallback,
@@ -31,8 +31,8 @@ bundles the following third-party software.
 
 - Project: aria2, <https://aria2.github.io>. Licence: **GNU General Public License v2.0 or later**,
   with an exception that allows linking with OpenSSL.
-- Draco runs aria2c as a separate program (`aria2c` / `aria2c.exe`) for torrents and magnet links;
-  it is not linked into Draco.
+- Reefora Fetch runs aria2c as a separate program (`aria2c` / `aria2c.exe`) for torrents and magnet links;
+  it is not linked into Reefora Fetch.
 - Where the bundled binaries come from, and where their **source code** is:
   - Linux (AppImage, Flatpak): static builds by abcfy2, <https://github.com/abcfy2/aria2-static-build>
     (build scripts at the same address).
@@ -51,6 +51,6 @@ bundles the following third-party software.
 
 ## Disclaimer
 
-Draco is a general-purpose download manager. Users are responsible for complying with the
-terms of service and copyright of the content they download. Draco is not affiliated with
+Reefora Fetch is a general-purpose download manager. Users are responsible for complying with the
+terms of service and copyright of the content they download. Reefora Fetch is not affiliated with
 any website or with the projects listed above.

@@ -1,0 +1,45 @@
+[
+  {
+    "version": "1.10.0",
+    "date": "2026-12-24",
+    "changes": [
+      ["New", "Draco Download Manager is now called Reefora Fetch, in the app, the app menu, notifications and the browser extension."],
+      ["New", "This What's new window opens once after an update. You find it again in the Help menu."],
+      ["Improved", "The icon you know stays, with a small coral added."],
+      ["Improved", "Nothing to set up again: your settings, download list, queues and browser connection stay as they are."],
+      ["Improved", "Click Reload on the extension's card in your browser to see the new name and icon there."]
+    ]
+  },
+  {
+    "version": "1.9.2",
+    "date": "2026-11-21",
+    "changes": [
+      ["Fixed", "Removing a torrent never deletes your own files, only the files that the app downloaded itself."],
+      ["Fixed", "A paused download starts over when the file on the server has changed, so it can no longer end up corrupt."],
+      ["Fixed", "Saved logins are only sent to the exact site they were saved for."],
+      ["Fixed", "Problems with the browser connection are now reported instead of failing silently."],
+      ["Fixed", "Long downloads with occasional connection drops no longer give up early."]
+    ]
+  },
+  {
+    "version": "1.9.1",
+    "date": "2026-11-14",
+    "changes": [
+      ["New", "See how many peers and seeds a torrent is connected to, with a full list in the Connections tab."],
+      ["New", "The torrent port is opened on your router, so more peers can connect. You can turn this off in the preferences."],
+      ["New", "Public torrents also ask well-known public trackers for peers. Private torrents are never sent to them."],
+      ["Improved", "Magnet links show \"Getting the file list…\" and the peers found so far while they start."],
+      ["Improved", "Torrents keep looking for more peers while the speed is low."]
+    ]
+  },
+  {
+    "version": "1.9.0",
+    "date": "2026-11-11",
+    "changes": [
+      ["New", "Download torrents and magnet links, and choose which files you want before starting."],
+      ["New", "Finished torrents are shared until a ratio or time limit that you set in the preferences."],
+      ["New", "The browser extension sends magnet links and .torrent files to the app."],
+      ["New", "The app can open .torrent files and magnet links for you."]
+    ]
+  }
+]

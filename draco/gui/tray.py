@@ -114,10 +114,10 @@ class Tray:
         self.tooltip = APP_NAME
         self.pixmaps = None
         self.items = [  # id, label, callback (None = separator)
-            (1, "Show Draco", app.show_main),
+            (1, "Show Reefora Fetch", app.show_main),
             (2, "Add URL…", lambda: (app.show_main(), app.show_add_url())),
             (3, None, None),
-            (4, "Quit Draco", app._quit),
+            (4, "Quit Reefora Fetch", app._quit),
         ]
         self.node = Gio.DBusNodeInfo.new_for_xml(XML)
 

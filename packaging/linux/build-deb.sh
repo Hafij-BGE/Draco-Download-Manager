@@ -35,10 +35,11 @@ Suggests: clamav
 Maintainer: Md Hafijur Rahman <draco@localhost>
 Homepage: https://github.com/Hafij-BGE/Draco-Download-Manager
 Description: fast multi-connection download manager
- Draco speeds up downloads by splitting files across up to 32 connections,
- resumes broken downloads, captures downloads and videos from the browser
- (Chrome, Brave, Edge, Firefox), downloads HLS streams, and runs queues on
- a schedule. Includes a site grabber, batch downloads and a speed limiter.
+ Reefora Fetch (formerly Draco Download Manager) speeds up downloads by
+ splitting files across up to 32 connections, resumes broken downloads,
+ captures downloads and videos from the browser (Chrome, Brave, Edge,
+ Firefox), downloads HLS streams, and runs queues on a schedule. Includes a
+ site grabber, batch downloads and a speed limiter.
 CTRL
 
 mkdir -p "$SRC/dist"

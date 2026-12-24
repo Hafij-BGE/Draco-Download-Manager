@@ -1,5 +1,7 @@
 """Draw Draco's app icon (vector) and write the master picture the icon set is built from.
 
+This belongs to the icon used until 1.9.2, without the coral. Running it overwrites the icon files of Reefora Fetch.
+
     python3 tools/make_app_icon.py && python3 tools/make_icons.py && python3 tools/make_ico.py
 
 Writes data/draco-icon.svg (scalable master) and data/draco-source.png (1024 px, white margin so

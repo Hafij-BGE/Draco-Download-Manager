@@ -19,9 +19,10 @@ Recommends:     (ffmpeg or ffmpeg-free)
 Recommends:     aria2
 
 %description
-Draco speeds up downloads by splitting files across up to 32 connections, resumes
-broken downloads, captures downloads and videos from the browser (Chrome, Edge,
-Brave, Firefox), downloads HLS streams with subtitles, and runs queues on a schedule.
+Reefora Fetch (formerly Draco Download Manager) speeds up downloads by splitting
+files across up to 32 connections, resumes broken downloads, captures downloads and
+videos from the browser (Chrome, Edge, Brave, Firefox), downloads HLS streams with
+subtitles, and runs queues on a schedule.
 Includes a site grabber, batch downloads, a speed limiter and 14 themes.
 
 %install

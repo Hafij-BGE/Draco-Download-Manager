@@ -203,7 +203,7 @@ class MainWindow(BrightLayout, ModernLayout, Adw.ApplicationWindow):
         root.append_submenu("_View", view)
         sub("_Help",
             [("Browser Integration…", "app.browser-integration")],
-            [("About Draco Download Manager", "app.about")])
+            [("What's new", "app.whats-new"), ("About Reefora Fetch", "app.about")])
         return root
 
     def _build_toolbar(self):
@@ -839,10 +839,10 @@ class MainWindow(BrightLayout, ModernLayout, Adw.ApplicationWindow):
             if not getattr(self.app, "_told_background", False):   # say it once per session
                 self.app._told_background = True
                 body = ("Downloads continue in the background." if self.manager.tasks else
-                        "Draco keeps running to catch browser downloads.")
-                self.app.notify_text("Draco is running in the background",
-                                     body + (" Click the Draco icon in the top bar to show it again or quit."
-                                             if self.app.tray else " Open Draco from the app menu to show it again."),
+                        "Reefora Fetch keeps running to catch browser downloads.")
+                self.app.notify_text("Reefora Fetch is running in the background",
+                                     body + (" Click the Reefora Fetch icon in the top bar to show it again or quit."
+                                             if self.app.tray else " Open Reefora Fetch from the app menu to show it again."),
                                      quit_button=True)
             return True
         # Nothing downloading: really exit (the app holds itself alive, so closing the window alone isn't enough).

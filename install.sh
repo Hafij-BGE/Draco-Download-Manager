@@ -1,7 +1,7 @@
 #!/bin/sh
-# Install Draco Download Manager for the current user (no root needed).
+# Install Reefora Fetch (package draco-dm) for the current user (no root needed).
 #   ./install.sh               install / update
-#   ./install.sh --autostart   also start Draco hidden at login (for scheduled queues)
+#   ./install.sh --autostart   also start Reefora Fetch hidden at login (for scheduled queues)
 #   ./install.sh --uninstall   remove everything except your settings and download list
 set -e
 SRC=$(dirname "$(readlink -f "$0")")
@@ -19,7 +19,7 @@ if [ "$1" = "--uninstall" ]; then
     rm -f "$BIN" "$DESKTOP" "$AUTOSTART"
     for s in 16 24 32 48 64 128 256 512; do rm -f "$ICONS/${s}x${s}/apps/$ICON_NAME"; done
     gtk-update-icon-cache -q -f -t "$ICONS" 2>/dev/null || rm -f "$ICONS/icon-theme.cache"
-    echo "Draco removed. Settings: ~/.config/draco  Download list: ~/.local/share/draco"
+    echo "Reefora Fetch removed. Settings: ~/.config/draco  Download list: ~/.local/share/draco"
     exit 0
 fi
 
@@ -93,4 +93,4 @@ fi
 DRACO_LAUNCHER="$BIN" "$BIN" --install-browser
 command -v yt-dlp >/dev/null || printf "\nOptional: install yt-dlp for media pages on supported sites:  pipx install yt-dlp\n"
 command -v ffmpeg >/dev/null || printf "Optional: install ffmpeg for encrypted/live streams:  sudo apt install ffmpeg\n"
-printf "\nDone. Start Draco from your app menu or run: draco\n"
+printf "\nDone. Start Reefora Fetch from your app menu or run: draco\n"

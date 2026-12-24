@@ -364,7 +364,7 @@ class FileInfoDialog(Dialog):
             self.t_only_file.connect("toggled", lambda *_: self._t_changed())
             self.body.append(self.t_only_file)
         if not torrentmod.ARIA2:
-            self.body.append(util.label(torrentmod.INSTALL_HINT + " — then restart Draco.", wrap=True, css=["error"]))
+            self.body.append(util.label(torrentmod.INSTALL_HINT + " — then restart Reefora Fetch.", wrap=True, css=["error"]))
         self._t_changed()
 
     def set_torrent_info(self, info, error=None):
@@ -939,8 +939,8 @@ class RefreshAddressDialog(Dialog):
         self.item = item
         self.body.append(util.label(
             "The link for this file has expired or stopped working. Paste a fresh link for the same file "
-            "and Draco keeps everything already downloaded.\n\nOr click “Wait for browser”, then click the "
-            "download link again in your browser — Draco will catch it and use it here.",
+            "and Reefora Fetch keeps everything already downloaded.\n\nOr click “Wait for browser”, then click the "
+            "download link again in your browser — Reefora Fetch will catch it and use it here.",
             wrap=True))
         self.body.append(util.label(f"File: {item.get('filename') or item['url']}", css=["dim-label"]))
         self.entry = Gtk.Entry(placeholder_text="New address")

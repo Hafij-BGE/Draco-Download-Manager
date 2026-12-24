@@ -156,7 +156,7 @@ def launch():
             return forward({"cmd": "ping"})
         except (OSError, KeyError, ValueError):
             continue
-    raise OSError("Draco did not start")
+    raise OSError("Reefora Fetch did not start")
 
 
 def main():

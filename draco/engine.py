@@ -73,7 +73,7 @@ class RateLimiter:
 # ---------------------------------------------------------------------------
 
 LOGIN_ERROR = ("The site asks to sign in again (the browser's login has been renewed). "
-               "Open the site in your browser and Draco continues by itself, or click Resume.")
+               "Open the site in your browser and Reefora Fetch continues by itself, or click Resume.")
 
 
 def is_login_page(resp, url):

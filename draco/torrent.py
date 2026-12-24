@@ -42,7 +42,7 @@ PUBLIC_TRACKERS = ("udp://tracker.opentrackr.org:1337/announce", "udp://open.dem
                    "udp://open.stealth.si:80/announce", "udp://tracker.torrent.eu.org:451/announce",
                    "udp://exodus.desync.com:6969/announce", "udp://explodie.org:6969/announce",
                    "udp://tracker.dler.org:6969/announce", "udp://opentracker.io:6969/announce")
-INSTALL_HINT = ("Torrents need aria2c.exe next to Draco.exe (reinstall Draco)" if IS_WIN
+INSTALL_HINT = ("Torrents need aria2c.exe next to Draco.exe (reinstall Reefora Fetch)" if IS_WIN
                 else "Torrents need aria2 (sudo apt install aria2)")
 
 
