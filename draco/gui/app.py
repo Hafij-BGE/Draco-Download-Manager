@@ -13,13 +13,13 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
 
 from .. import APP_ID, APP_NAME, AUTHOR, __version__  # noqa: E402
-from ..config import Settings  # noqa: E402
+from ..config import COUNT_FILE, Settings  # noqa: E402
 from ..engine import DownloadError, probe, sanitize_filename  # noqa: E402
 from ..ipc import IpcServer  # noqa: E402
 from ..manager import Manager  # noqa: E402
 from ..media import is_hls  # noqa: E402
 from .. import torrent  # noqa: E402
-from .. import osdeps, whatsnew  # noqa: E402
+from .. import device_count, osdeps, whatsnew  # noqa: E402
 from . import style, util  # noqa: E402
 from .dialogs import (AddUrlDialog, BatchDialog, CompleteDialog, CountdownDialog, FileInfoDialog,  # noqa: E402
                       GrabberDialog, LinkPickerDialog, PropertiesDialog, RefreshAddressDialog)
@@ -63,6 +63,7 @@ class DracoApp(Adw.Application):
         from ..native import CHROME_EXTENSION_ID
         self.bridge = Bridge(self.settings, self._dispatch, self._ask_pair, CHROME_EXTENSION_ID, __version__)
         self.bridge.start()
+        device_count.start("reefora-fetch", __version__, str(COUNT_FILE))
         for name, cb in (("quit", lambda *_: self._quit()), ("about", lambda *_: self._about()),
                          ("whats-new", lambda *_: self.show_whats_new()),
                          ("show", lambda *_: self.show_main()),

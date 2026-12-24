@@ -70,6 +70,14 @@ class PrefsDialog(Adw.PreferencesDialog):
         self._switch(g, "notify", "Desktop notification when a download finishes")
         self._switch(g, "sound", "Play a sound when a download finishes")
         p.add(g)
+        from .. import config, device_count
+        g = Adw.PreferencesGroup(title="Privacy")
+        self.count_row = Adw.SwitchRow(title=device_count.SETTING, subtitle=device_count.SETTING_HINT,
+                                       active=device_count.enabled(str(config.COUNT_FILE)))
+        self.count_row.connect("notify::active",
+                               lambda r, _p: device_count.set_enabled(str(config.COUNT_FILE), r.get_active()))
+        g.add(self.count_row)
+        p.add(g)
         self.add(p)
 
         # ---------------- Connection

@@ -46,6 +46,7 @@ def _migrate_old_names():
 if not osdeps.IS_WIN:
     _migrate_old_names()
 SETTINGS_FILE = CONFIG_DIR / "settings.json"
+COUNT_FILE = CONFIG_DIR / "device-count.json"   # see draco/device_count.py
 DOWNLOADS_FILE = DATA_DIR / "downloads.json"
 STATE_DIR = DATA_DIR / "state"
 

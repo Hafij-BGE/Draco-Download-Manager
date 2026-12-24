@@ -34,7 +34,7 @@ Formerly Draco Download Manager. The package, the command and your settings keep
 - 🗂️ **Queues, scheduler, categories, speed limiter**, site grabber, batch downloads and a clipboard watcher.
 - ⏱️ **Starts while you choose.** The download begins in a temp folder the moment the save window opens, and moves to your folder when you click Start Download.
 - 🎨 **31 themes**: 17 picture themes (11 light, 6 dark) with an illustrated header, a live planet that follows the selected download, and a progress window coloured by file type, plus 14 classic themes.
-- 🪶 **Lightweight and private.** Python 3 + GTK 4/libadwaita, standard library only. No telemetry, no ads.
+- 🪶 **Lightweight and private.** Python 3 + GTK 4/libadwaita, standard library only. No ads, no accounts.
 
 ## Install
 
@@ -235,7 +235,8 @@ The app icon is kept as ready-made files in `data/`, `data/icons/`, `draco/icons
 
 ## Privacy and limits
 
-- Reefora Fetch makes no network requests of its own: no telemetry, no update checks, no ads.
+- Once a day Reefora Fetch tells the developer that one more device uses it: the app's version, the system and a code that changes every month. No name, download, file or address is stored, and nothing is sent on the first day. **Count this device** in Preferences › General turns it off.
+- Apart from that it makes no network requests of its own: no update checks, no ads.
 - Torrents, like every BitTorrent client, show your IP address to the other peers and to the trackers. Reefora Fetch also uses DHT and local peer discovery to find peers.
 - The download list can hold cookies, so it is stored with file mode `600`. Site logins in `settings.json` are also mode `600`, but not encrypted.
 - On Wayland, the clipboard watcher only sees new links while Reefora Fetch's window has focus. This is a desktop security rule, not a bug.
