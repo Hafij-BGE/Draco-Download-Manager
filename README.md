@@ -20,7 +20,7 @@ Formerly Draco Download Manager. The package, the command and your settings keep
 [Media downloads](#media-downloads-and-subtitles) ·
 [Build from source](#build-from-source)
 
-<img src="docs/screenshots/dashboard-galaxy-explorer.jpg" alt="Reefora Fetch with the Galaxy Explorer theme" width="900">
+<img src="docs/screenshots/galaxy-explorer.webp" alt="Reefora Fetch with the Galaxy Explorer theme" width="900">
 
 </div>
 
@@ -149,6 +149,10 @@ Each one has an illustrated header that fades into the window, white or dark too
 </div>
 
 <div align="center">
+<img src="docs/screenshots/aurora-light.webp" alt="Reefora Fetch with the Aurora Light theme" width="900">
+</div>
+
+<div align="center">
 <img src="docs/screenshots/themes.jpg" alt="The picture themes" width="900">
 </div>
 
@@ -167,7 +171,7 @@ Prefer one look for all downloads? Choose **Options → General → Progress win
 **Classic themes:** Follow desktop, Reefora Classic, Retro Gray, Soft Light, Galaxy, Dark, Midnight Blue, Nightshade, Arctic Frost, Sand Light, Deep Teal, Forest, Sunset and High Contrast. They keep the menu-bar layout, and **View → Icon Style** changes their icons.
 
 <div align="center">
-<img src="docs/screenshots/main-classic.png" alt="Reefora Classic theme" width="760">
+<img src="docs/screenshots/classic.webp" alt="Reefora Classic theme" width="760">
 </div>
 
 To add your own theme, copy an entry in `BRIGHT` in `draco/gui/bright_style.py` (picture themes) or `THEMES` in `draco/gui/style.py` (classic themes). The theme pictures are made by `tools/make_theme_art.py`, the planet's by `tools/make_scene_art.py`.
