@@ -106,6 +106,9 @@ DEFAULT_SETTINGS = {
     "icon_style": "auto",            # auto (match theme) | color | flat | mono | accent
     "last_seen_version": "",         # the version whose What's new was shown (see draco/whatsnew.py)
     "last_seen_since": 0,            # when that version was first opened
+    "check_updates": True,           # look for a new version once a day (see draco/updater.py)
+    "update_last_check": 0,
+    "update_skipped": "",            # the version the user does not want to be offered
     "show_categories": True,
     "show_toolbar": True,
     "sound": True,

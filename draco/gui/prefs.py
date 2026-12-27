@@ -78,6 +78,15 @@ class PrefsDialog(Adw.PreferencesDialog):
                                lambda r, _p: device_count.set_enabled(str(config.COUNT_FILE), r.get_active()))
         g.add(self.count_row)
         p.add(g)
+        from . import update
+        g = Adw.PreferencesGroup(title="Updates")
+        self._switch(g, "check_updates", "Check for new versions")
+        self.rows["check_updates"].set_subtitle("Once a day; a new version installs only when you press Update")
+        now = Adw.ActionRow(title="Check now", activatable=True)
+        now.add_suffix(Gtk.Image.new_from_icon_name("go-next-symbolic"))
+        now.connect("activated", lambda *_: update.check(app, asked=True))
+        g.add(now)
+        p.add(g)
         self.add(p)
 
         # ---------------- Connection

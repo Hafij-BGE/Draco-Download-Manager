@@ -3,7 +3,7 @@
 ; Installs per user (no admin prompt) to %LOCALAPPDATA%\Programs\Draco.
 
 #ifndef AppVersion
-  #define AppVersion "1.11.0"
+  #define AppVersion "1.12.0"
 #endif
 
 [Setup]

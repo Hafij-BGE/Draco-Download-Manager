@@ -26,6 +26,7 @@ from .dialogs import (AddUrlDialog, BatchDialog, CompleteDialog, CountdownDialog
 from .prefs import PrefsDialog  # noqa: E402
 from .progress import ProgressWindow  # noqa: E402
 from .scheduler import SchedulerDialog  # noqa: E402
+from . import update  # noqa: E402
 from .whatsnew import WhatsNewDialog  # noqa: E402
 from .window import MainWindow  # noqa: E402
 
@@ -48,6 +49,7 @@ class DracoApp(Adw.Application):
         self.settings = Settings()
         self._whats_new_pending = whatsnew.is_pending(self.settings, used_before)
         self.whats_new_window = None
+        self._update_looked = False
         theme = self.settings.get("theme") or ("classic" if self.settings.get("classic_look", True) else "system")
         theme = style.current_theme(theme)
         if theme != self.settings.get("theme"):
@@ -208,6 +210,10 @@ class DracoApp(Adw.Application):
             self._whats_new_pending = False
             whatsnew.mark_seen(self.settings)
             GLib.idle_add(self.show_whats_new)
+            return                                 # one window at a time: the update check comes next time
+        if not self._update_looked:
+            self._update_looked = True
+            GLib.timeout_add_seconds(8, lambda: update.check(self) and False)
 
     def show_whats_new(self):
         if self.whats_new_window:
