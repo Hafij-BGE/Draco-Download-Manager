@@ -51,7 +51,7 @@ def _windows_host_program(launch, source_host):
         return osdeps.app_dir() / "draco-host.exe"
     script = host_script_path()
     script.parent.mkdir(parents=True, exist_ok=True)
-    script.write_text(Path(source_host).read_text().replace("@LAUNCH@", json.dumps(launch)))
+    script.write_text(Path(source_host).read_text().replace('"@LAUNCH@"', json.dumps(json.dumps(launch))))
     bat = DATA_DIR / "draco_host.bat"
     import sys
     bat.write_text(f'@echo off\r\n"{sys.executable}" -u "{script}" %*\r\n')
@@ -78,7 +78,7 @@ def install(launch_cmd, source_host=None):
         return done
     dest = host_script_path()
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(source_host.read_text().replace("@LAUNCH@", json.dumps(launch)))
+    dest.write_text(source_host.read_text().replace('"@LAUNCH@"', json.dumps(json.dumps(launch))))
     dest.chmod(0o755)
     base = {"name": HOST_NAME, "description": "Reefora Fetch", "path": str(dest), "type": "stdio"}
     for d in CHROMIUM_DIRS:
@@ -220,7 +220,7 @@ def ensure_registered(launch_cmd, src_root):
         needed = len(_windows_registered()) < len(WIN_CHROMIUM_KEYS) + 1
     else:
         host = host_script_path()
-        needed = not host.exists() or json.dumps(_launch_list(launch_cmd)) not in host.read_text()
+        needed = not host.exists() or json.dumps(json.dumps(_launch_list(launch_cmd))) not in host.read_text()
     if not needed and not osdeps.IS_WIN:
         for d in CHROMIUM_DIRS:
             if (HOME / d).is_dir() and not (HOME / d / "NativeMessagingHosts" / f"{HOST_NAME}.json").exists():
