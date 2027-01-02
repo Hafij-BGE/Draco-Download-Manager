@@ -252,6 +252,36 @@ class EngineTest(unittest.TestCase):
         landed = [h for p, h in RangeHandler.seen if p.startswith("/landed")]
         self.assertTrue(landed and all("Cookie" in h and "Authorization" in h for h in landed))  # same host
 
+    def test_secrets_stay_on_their_host_for_the_whole_download(self):
+        """The pieces are asked from the final address directly, without the redirect."""
+        port = self.server.server_address[1]
+        elsewhere = f"/hop?to=http://localhost:{port}/landed/x.bin"
+        secrets = {"cookies": "sid=SECRET", "auth_user": "u", "auth_password": "pw",
+                   "headers": {"cookie": "sid=SECRET2", "Proxy-Authorization": "SECRET3", "X-Mine": "kept"}}
+
+        def landed(path, **kw):
+            RangeHandler.seen = []
+            it = self.item(path, **kw)
+            self.run_task(it)
+            self.assertEqual(it["status"], "complete", it.get("error"))
+            self.assertEqual(self.sha(Path(self.tmp.name) / it["filename"]), hashlib.sha256(PAYLOAD).hexdigest())
+            found = [{k.lower(): v for k, v in h.items()} for p, h in RangeHandler.seen if p.startswith("/landed")]
+            self.assertGreater(len(found), 1)      # the probe and at least one piece
+            return found
+
+        for h in landed(elsewhere, **secrets):
+            self.assertFalse({"cookie", "authorization", "proxy-authorization"} & set(h), h)
+            self.assertEqual(h.get("x-mine"), "kept")
+        for h in landed("/hop?to=/landed/y.bin", cookies="sid=SECRET", auth_user="u"):   # same host: as before
+            self.assertEqual(h.get("cookie"), "sid=SECRET")
+            self.assertIn("authorization", h)
+        # the other host has a saved login of its own: the pieces use that one, still without cookies
+        self.settings["site_logins"] = [{"pattern": "localhost", "user": "b", "password": "2"}]
+        pieces = landed(elsewhere, cookies="sid=SECRET")[1:]
+        for h in pieces:
+            self.assertEqual(h.get("authorization"), "Basic Yjoy")
+            self.assertNotIn("cookie", h)
+
     def test_site_login_matches_the_host_only(self):
         self.settings["site_logins"] = [{"pattern": "example.com", "user": "a", "password": "1"},
                                         {"pattern": "https://files.test:8443/private", "user": "b", "password": "2"}]

@@ -381,8 +381,9 @@ def fetch_metadata(item, settings, stop_event=None, timeout=180, on_proc=None, o
         elif is_magnet(url):
             data = _magnet_metadata(url, stop_event, timeout, on_proc, on_status, settings)
         else:
-            resp = open_url(build_opener(settings), item.get("final_url") or url,
-                            build_headers(item, settings), settings["timeout"])
+            address = item.get("final_url") or url
+            resp = open_url(build_opener(settings), address, build_headers(item, settings, address),
+                            settings["timeout"])
             data = resp.read(MAX_TORRENT_FILE + 1)
         if len(data) > MAX_TORRENT_FILE:
             raise DownloadError("The .torrent file is too large")

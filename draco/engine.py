@@ -86,7 +86,9 @@ def is_login_page(resp, url):
     return ctype.startswith("text/html") and (moved or signin)
 
 
-def build_headers(item, settings):
+def build_headers(item, settings, url=None):
+    """Headers for a request to `url` (default: the item's own address). When the file ended up on
+    another site, the item's login and cookies stay behind: they belong to the site it was added from."""
     headers = {
         "User-Agent": item.get("user_agent") or settings["user_agent"],
         "Accept": "*/*",
@@ -106,6 +108,13 @@ def build_headers(item, settings):
     if login:
         token = base64.b64encode(f"{login[0]}:{login[1]}".encode()).decode()
         headers["Authorization"] = f"Basic {token}"
+    if url and not same_site(item["url"], url):
+        for k in [k for k in headers if k.lower() in _SECRET_HEADERS]:
+            del headers[k]
+        login = settings.login_for(url)     # a login saved for that other site itself
+        if login:
+            token = base64.b64encode(f"{login[0]}:{login[1]}".encode()).decode()
+            headers["Authorization"] = f"Basic {token}"
     return headers
 
 
@@ -517,15 +526,7 @@ class HttpTask:
             if end >= 0 and start >= end:
                 return True
             try:
-                headers = build_headers(it, self.settings)
-                if not it.get("auth_user") and not same_site(it["url"], url):
-                    # the file ended up on another host: a site login is for the site it was saved for
-                    login = self.settings.login_for(url)
-                    if login:
-                        token = base64.b64encode(f"{login[0]}:{login[1]}".encode()).decode()
-                        headers["Authorization"] = f"Basic {token}"
-                    else:
-                        headers.pop("Authorization", None)
+                headers = build_headers(it, self.settings, url)
                 rng = (start, end - 1 if end > 0 else None) if it.get("resumable") else None
                 if rng and start:
                     # the server sends the whole (new) file instead of the range if it has changed
